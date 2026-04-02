@@ -1,0 +1,31 @@
+<h2 *ngIf="favorites.length > 0">❤️ Favorite Countries</h2>
+
+<div *ngFor="let c of favorites" class="card">
+  <img [src]="c.flags?.png">
+  <div class="card-content">
+    <h3>{{ c.name.common }}</h3>
+    <p>{{ c.region }}</p>
+  </div>
+</div>
+
+
+<input [(ngModel)]="searchText" (input)="search()" placeholder="Search country">
+
+<div *ngIf="filtered.length === 0 && countries.length === 0">Loading...</div>
+
+<div *ngFor="let c of filtered" class="card">
+  <img [src]="c.flags?.png">
+  <div class="card-content">
+    <h3>{{ c.name.common }}</h3>
+    <p>{{ c.region }}</p>
+
+    <button [routerLink]="['/details', c.name.common]">
+      View Details
+    </button>
+
+   
+    <button (click)="toggleFavorite(c)">
+      {{ isFavorite(c) ? '❤️ Remove' : '🤍 Favorite' }}
+    </button>
+  </div>
+</div>
